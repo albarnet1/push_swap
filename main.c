@@ -6,11 +6,32 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/05 14:43:08 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/11/30 14:13:31 by albarnet      ########   odam.nl         */
+/*   Updated: 2026/11/30 16:58:55 by albarnet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static t_group	*ft_init_t_group(void)
+{
+	t_group		*stcks;
+
+	stcks = malloc(sizeof(t_group));
+	if (!stcks)
+		return (NULL);
+	stcks->a = NULL;
+	stcks->b = NULL;
+	stcks->ops = NULL;
+	stcks->ops = malloc(sizeof(t_counter));
+	if (stcks->ops == NULL)
+	{
+		ft_free(&stcks);
+		return (NULL);
+	}
+	stcks->mode = 0;
+	stcks->bench = 0;
+	return (stcks);
+}
 
 int	trim_input(t_group *stcks, int i, int argc, char **argv)
 {
@@ -36,7 +57,7 @@ int	ft_fill_list(t_group *stcks, int i, int argc, char **argv)
 	argc = trim_input(stcks, i, argc, argv);
 	while (i < argc)
 	{
-		if (ft_isnum(argv[i]) == 0)
+		if (strncmp(argv[i], """", 1) == 0 && i < argc)
 		{
 			write(2, "Error\n", 6);
 			return (ft_free(&stcks));
@@ -46,6 +67,12 @@ int	ft_fill_list(t_group *stcks, int i, int argc, char **argv)
 		splitted = ft_split(argv[i++], ' ');
 		if (!splitted)
 			return (ft_free(&stcks));
+		if (ft_isnum(splitted) == 0)
+		{
+			write(2, "Error\n", 6);
+			ft_free_split(splitted);
+			return (ft_free(&stcks));
+		}
 		if (new_node(splitted, stcks) == 0)
 			return (0);
 		ft_free_split(splitted);
@@ -76,27 +103,6 @@ static int	ft_select_sort(t_group *stcks, int argc, char **argv, int i)
 	if (stcks->bench == 1 && argc == 2)
 		return (ft_free(&stcks));
 	return (i);
-}
-
-static t_group	*ft_init_t_group(void)
-{
-	t_group		*stcks;
-
-	stcks = malloc(sizeof(t_group));
-	if (!stcks)
-		return (NULL);
-	stcks->a = NULL;
-	stcks->b = NULL;
-	stcks->ops = NULL;
-	stcks->ops = malloc(sizeof(t_counter));
-	if (stcks->ops == NULL)
-	{
-		ft_free(&stcks);
-		return (NULL);
-	}
-	stcks->mode = 0;
-	stcks->bench = 0;
-	return (stcks);
 }
 
 int	main(int argc, char **argv)
