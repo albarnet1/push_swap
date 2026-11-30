@@ -6,7 +6,7 @@
 #    By: albarnet <albarnet@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2026/11/05 14:43:11 by albarnet      #+#    #+#                  #
-#    Updated: 2026/11/25 15:36:42 by dakuznet      ########   odam.nl          #
+#    Updated: 2026/11/30 14:22:32 by albarnet      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
@@ -31,7 +31,8 @@ FTPRINTFSOURCES := ft_printf_libft/ft_printf.c \
 		ft_push.c \
 		ft_rotate.c \
 		ft_rrotate.c \
-		ft_bench.c
+		ft_bench.c \
+		ft_isnum.c
 LIBFTSOURCES = ft_printf_libft/Libft/ft_atoi.c ft_printf_libft/Libft/ft_bzero.c ft_printf_libft/Libft/ft_calloc.c \
 		ft_printf_libft/Libft/ft_isalnum.c ft_printf_libft/Libft/ft_isalpha.c ft_printf_libft/Libft/ft_isascii.c \
 		ft_printf_libft/Libft/ft_isdigit.c ft_printf_libft/Libft/ft_isprint.c ft_printf_libft/Libft/ft_memchr.c \
@@ -52,29 +53,13 @@ OBJECTS := $(LIBFTSOURCES:%.c=%.o) $(FTPRINTFSOURCES:%.c=%.o)
 SUBDIRS := ft_printf_libft/ ft_printf_libft/Libft/
 SUBARCHIVES := ft_printf_libft/libftprintf.a ft_printf_libft/Libft/libft.a
 
-all:$(NAME)
-
-# $(NAME): $(OBJECTS)
-# 	ar rcs $(NAME) $(OBJECTS)
+all: $(NAME)
 
 $(NAME): $(OBJECTS)
 	$(CC) $(CFLAGS) $(OBJECTS) -o $(NAME)
 
-# %.o: %.c $(OBJECTS)
-# 	cc $(CFLAGS) -c $< -o $(NAME)
-
 ft_printf_libft/ft_printf.a:
 	$(MAKE) -C $(dir $@)
-
-
-# ft_printf.o: ft_printf.c
-# 	$(CC) $(CFLAGS) -c ft_printf.c -o ft_printf.o
-
-# ft_conversions.o: ft_conversions.c
-# 	$(CC) $(CFLAGS) -c ft_conversions.c -o ft_conversions.o
-
-libft: 
-	
 
 clean:
 	rm -f $(OBJECTS)

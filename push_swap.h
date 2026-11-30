@@ -6,7 +6,7 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/05 14:43:18 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/11/25 14:11:14 by albarnet      ########   odam.nl         */
+/*   Updated: 2026/11/30 14:14:17 by albarnet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ typedef struct s_group
 	t_stack		*b;
 	t_counter	*ops;
 	int			mode;
+	int			bench;
 	int			a_size;
 }	t_group;
 
@@ -52,6 +53,8 @@ void	algorithm(t_group *stcks, int disorder, int bench);
 void	ft_medium(t_group *stcks, int bench);
 int		ft_check_duplicates(t_group *stcks);
 int		*ft_convertarr(t_stack *stack, int size);
+int		new_node(char **splitted, t_group *stcks);
+int		ft_isnum(char *s);
 
 void	ft_stckadd_front(t_stack **lst, t_stack *new);
 void	ft_stckadd_back(t_stack **lst, t_stack *new);

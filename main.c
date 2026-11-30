@@ -6,31 +6,11 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/05 14:43:08 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/11/26 15:17:37 by dakuznet      ########   odam.nl         */
+/*   Updated: 2026/11/30 14:13:31 by albarnet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-int	ft_isnum(char *s)
-{
-	int	i;
-	int	j;
-
-	j = 1;
-	i = 0;
-	if (!s)
-		return (0);
-	while (s[i])
-	{
-		if (s[i] != ' ' && s[i] != '-' && s[i] != '+')
-			j = ft_isdigit(s[i]);
-		i++;
-		if (j == 0)
-			return (0);
-	}
-	return (1);
-}
 
 int	trim_input(t_group *stcks, int i, int argc, char **argv)
 {
@@ -45,26 +25,6 @@ int	trim_input(t_group *stcks, int i, int argc, char **argv)
 			return (ft_free(&stcks));
 	}
 	return (argc);
-}
-
-int	new_node(char **splitted, t_group *stcks)
-{
-	int		j;
-	t_stack	*tmp;
-	int		nbr;
-
-	j = 0;
-	while (splitted[j] != NULL)
-	{
-		tmp = malloc(sizeof(t_stack));
-		if (!tmp)
-			return (ft_free(&stcks));
-		nbr = ft_atoi(splitted[j++]);
-		tmp->number = nbr;
-		tmp->next = NULL;
-		ft_stckadd_back((&stcks->a), tmp);
-	}
-	return (1);
 }
 
 int	ft_fill_list(t_group *stcks, int i, int argc, char **argv)
@@ -93,30 +53,11 @@ int	ft_fill_list(t_group *stcks, int i, int argc, char **argv)
 	return (1);
 }
 
-int	main(int argc, char **argv)
+static int	ft_select_sort(t_group *stcks, int argc, char **argv, int i)
 {
-	int			i;
-	int			bench;
-	int			disorder;
-	t_group		*stcks;
-
-	stcks = malloc(sizeof(t_group));
-	if (!stcks)
-		return (0);
-	stcks->a = NULL;
-	stcks->b = NULL;
-	stcks->ops = NULL;
-	stcks->ops = malloc(sizeof(t_counter));
-	if (stcks->ops == NULL)
-		return (ft_free(&stcks));
-	i = 1;
-	stcks->mode = 0;
-	bench = 0;
-	if (argc < 2)
-		return (ft_free(&stcks));
 	if (ft_strncmp(argv[i], "--bench", 8) == 0)
 	{
-		bench = 1;
+		stcks->bench = 1;
 		i = 2;
 	}
 	if (i < argc)
@@ -130,10 +71,49 @@ int	main(int argc, char **argv)
 		else if (ft_strncmp(argv[i], "--adaptive", 11) == 0)
 			stcks->mode = 4;
 	}
-	if (stcks->mode != 0 && bench == 1 && argc == 3)
+	if (stcks->mode != 0 && stcks->bench == 1 && argc == 3)
 		return (ft_free(&stcks));
-	if (bench == 1 && argc == 2)
+	if (stcks->bench == 1 && argc == 2)
 		return (ft_free(&stcks));
+	return (i);
+}
+
+static t_group	*ft_init_t_group(void)
+{
+	t_group		*stcks;
+
+	stcks = malloc(sizeof(t_group));
+	if (!stcks)
+		return (NULL);
+	stcks->a = NULL;
+	stcks->b = NULL;
+	stcks->ops = NULL;
+	stcks->ops = malloc(sizeof(t_counter));
+	if (stcks->ops == NULL)
+	{
+		ft_free(&stcks);
+		return (NULL);
+	}
+	stcks->mode = 0;
+	stcks->bench = 0;
+	return (stcks);
+}
+
+int	main(int argc, char **argv)
+{
+	int			i;
+	int			disorder;
+	t_group		*stcks;
+
+	stcks = ft_init_t_group();
+	if (stcks == NULL)
+		return (0);
+	i = 1;
+	if (argc < 2)
+		return (ft_free(&stcks));
+	i = ft_select_sort(stcks, argc, argv, i);
+	if (i == 0)
+		return (0);
 	if (stcks->mode != 0)
 		i++;
 	if (ft_fill_list(stcks, i, argc, argv) == 0)
@@ -141,7 +121,7 @@ int	main(int argc, char **argv)
 	if (ft_check_duplicates(stcks) == 0)
 		return (0);
 	disorder = ft_compute_disorder(stcks->a);
-	algorithm(stcks, disorder, bench);
-	ft_bench(stcks, bench, disorder);
+	algorithm(stcks, disorder, stcks->bench);
+	ft_bench(stcks, stcks->bench, disorder);
 	ft_free(&stcks);
 }

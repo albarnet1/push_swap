@@ -6,7 +6,7 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/10 15:56:50 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/11/23 12:14:18 by dakuznet      ########   odam.nl         */
+/*   Updated: 2026/11/30 14:10:59 by albarnet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,26 @@ void	ft_stckadd_front(t_stack **lst, t_stack *new)
 {
 	new->next = *lst;
 	*lst = new;
+}
+
+int	new_node(char **splitted, t_group *stcks)
+{
+	int		j;
+	t_stack	*tmp;
+	int		nbr;
+
+	j = 0;
+	while (splitted[j] != NULL)
+	{
+		tmp = malloc(sizeof(t_stack));
+		if (!tmp)
+			return (ft_free(&stcks));
+		nbr = ft_atoi(splitted[j++]);
+		tmp->number = nbr;
+		tmp->next = NULL;
+		ft_stckadd_back((&stcks->a), tmp);
+	}
+	return (1);
 }
 
 t_stack	*ft_stcklast(t_stack *lst)
