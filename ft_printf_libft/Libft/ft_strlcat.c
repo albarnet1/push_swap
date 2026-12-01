@@ -6,12 +6,11 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/05 11:07:25 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/10/15 21:47:54 by albarnet      ########   odam.nl         */
+/*   Updated: 2026/12/01 12:32:56 by dakuznet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <bsd/string.h>
 
 size_t	ft_strlcat(char *dst, const char *src, size_t size)
 {
