@@ -6,7 +6,7 @@
 #    By: albarnet <albarnet@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2026/11/05 14:43:11 by albarnet      #+#    #+#                  #
-#    Updated: 2026/12/01 12:21:45 by dakuznet      ########   odam.nl          #
+#    Updated: 2026/12/01 14:54:15 by dakuznet      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
@@ -110,7 +110,9 @@ fclean: clean
 	$(MAKE) -C ft_printf_libft fclean
 	$(MAKE) -C ft_printf_libft/Libft fclean
 
-aclean:
-	rm -f a.out
+# aclean:
+# 	rm -f a.out
 
 re: fclean all
+
+.PHONY: all clean fclean re
