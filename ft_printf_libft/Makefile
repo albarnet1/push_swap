@@ -6,13 +6,13 @@
 #    By: albarnet <albarnet@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2026/10/19 13:31:41 by albarnet      #+#    #+#                  #
-#    Updated: 2026/11/05 16:26:30 by albarnet      ########   odam.nl          #
+#    Updated: 2026/12/01 11:10:49 by dakuznet      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
 CC := cc
 CFLAGS := -Wall -Wextra -Werror
-NAME := libftprintf.a
+NAME := ft_printf.a
 SOURCES := ft_printf.c \
 		ft_putnbr_base.c \
 		ft_putnbr_base_unsigned.c

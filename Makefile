@@ -6,7 +6,7 @@
 #    By: albarnet <albarnet@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2026/11/05 14:43:11 by albarnet      #+#    #+#                  #
-#    Updated: 2026/12/01 14:54:15 by dakuznet      ########   odam.nl          #
+#    Updated: 2026/12/01 15:50:10 by dakuznet      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
@@ -37,7 +37,7 @@ NAME := push_swap
 # 		ft_printf_libft/Libft/ft_isalnum.c ft_printf_libft/Libft/ft_isalpha.c ft_printf_libft/Libft/ft_isascii.c \
 # 		ft_printf_libft/Libft/ft_isdigit.c ft_printf_libft/Libft/ft_isprint.c ft_printf_libft/Libft/ft_memchr.c \
 # 		ft_printf_libft/Libft/ft_memcmp.c ft_printf_libft/Libft/ft_memcpy.c ft_printf_libft/Libft/ft_memmove.c \
-# 		ft_printf_libft/Libft/ft_memset.c ft_printf_libft/Libft/ft_split.c ft_printf_libft/Libft/ft_strchr.c \
+# 		ft_printf_libft/Libft/ft_memset.c ft_printf_libft/Libft/ft_split.c ft_printf_l.PHONY: all clean fclean reibft/Libft/ft_strchr.c \
 # 		ft_printf_libft/Libft/ft_strdup.c ft_printf_libft/Libft/ft_strjoin.c ft_printf_libft/Libft/ft_strlcat.c \
 # 		ft_printf_libft/Libft/ft_strlcpy.c ft_printf_libft/Libft/ft_strlen.c ft_printf_libft/Libft/ft_strncmp.c \
 # 		ft_printf_libft/Libft/ft_strnstr.c ft_printf_libft/Libft/ft_strrchr.c ft_printf_libft/Libft/ft_strtrim.c \
