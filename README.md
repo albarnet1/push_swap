@@ -16,14 +16,14 @@ _This project has been created as part of the 42 curriculum by albarnet, dakuzne
 
 ## Description
 
-**Push_swap** is a program that calculates and displays on the standard output the shortest sequence of **push_swap** operations (see [Rules](#rules)) needed to sort the integers received as arguments. The runtime of the program can be chosen between four strategies: simple O(n²), medium O(n√n), complex O(n log n) and adaptive, that based on the measured disorder of the input. The optional benchmark mode (`--bench`) displays metrics of the completed sorting (disorder, strategy and its complexity class, total number of operations, the count per each operation type).
-makefile-rules
+**Push_swap** is a program that calculates and displays on the standard output the shortest sequence of **push_swap** operations (see [Rules](#rules)) needed to sort the integers received as arguments. These operations are performed on two stacks: a, which contains the array from the standard input, and b, which is initially empty. The runtime of the program can be chosen between four strategies: simple O(n²), medium O(n√n), complex O(n log n) and adaptive, that based on the measured disorder of the input. The optional benchmark mode (`--bench`) displays metrics of the completed sorting (disorder, strategy and its complexity class, total number of operations, the count per each operation type).
+
 ### Algorithms
 **Disorder metric.** Computed once, before any move:  
 `disorder = mistakes / total_pairs`, 
 where a mistake is a pair `i < j` with `a[i] > a[j]` (0 = sorted, 1 = reverse sorted).
 **1. Simple – O(n²)** — for the simple algorithm we used selection sort because ...
-**2. Medium – O(n√n)** — The algorithm first assigns every value a rank from 0 to `n − 1` (where n is the array length), which guarantees that the bucket width is never zero. It then computes the number of buckets as k = ⌈√n⌉ and the bucket width as width = `⌈n / k⌉ = (n + k − 1) / k`. Each element is placed into the bucket with `index = rank / width`, which always lies in `[0, k − 1]`. Because every bucket holds about √n elements, each bucket is sorted with selection sort in O(√n²) = O(n) time. Distributing the elements takes O(n), sorting all k ≈ √n buckets takes √n · O(n) = O(n√n), and concatenating the buckets in index order takes O(n), so the total complexity is O(n√n). Empty buckets are skipped, and the result is the sorted array.
+**2. Medium – O(n√n)** — The algorithm first assigns every value a rank from 0 to `n − 1` (where n is the array length), which guarantees that the bucket width is never zero. It then computes the number of buckets as k = ⌈√n⌉ and the bucket width as width = `⌈n / k⌉ = (n + k − 1) / k`. Each element is placed into the bucket with `index = rank / width`, which always lies in `[0, k − 1]`. Because every bucket holds about √n elements, each bucket is sorted with selection sort in O(√n²) = O(n) timek. Distributing the elements takes O(n), sorting all k ≈ √n buckets takes √n · O(n) = O(n√n), and concatenating the buckets in index order takes O(n), so the total complexity is O(n√n). Empty buckets are skipped, and the result is the sorted array.
 **3. Complex – O(n log n)** — for the complex algorithm we used radix sort adaptation LSD because ...
 **4. Adaptive** — selects a method from the measured disorder:
 
@@ -35,6 +35,7 @@ where a mistake is a pair `i < j` with `a[i] > a[j]` (0 = sorted, 1 = revers
 $^*$ Approximation for almost sorted arrays
 
 ### Rules
+
 | Rule                     | Description                                                                                           |
 | ------------------------ | ----------------------------------------------------------------------------------------------------- |
 | `sa` (swap a)            | Swap the first two elements at the top of stack a.<br>Do nothing if there is only one or no elements. |
@@ -52,13 +53,12 @@ $^*$ Approximation for almost sorted arrays
 ## Instructions
 
 ### Makefile rules
-From the root of the repository:
 
+From the root of the repository:
 ```bash
 make
 ```
-
-This compiles all sources (see Source files overview) with `cc -Wall -Wextra -Werror -g3` and produces the `push_swap` executable.
+This compiles all sources (see [Source files overview](#source-files-overview)) with `cc -Wall -Wextra -Werror -g3` and produces the `push_swap` executable.
 
 | Rule                | Description                                                                                     |
 | ------------------- | ----------------------------------------------------------------------------------------------- |
@@ -72,7 +72,6 @@ This compiles all sources (see Source files overview) with `cc -Wall -Wextra -We
 ```bash
 ./push_swap [--bench] [--simple |Instructions --medium | --complex | --adaptive] <integers...>
 ```
-
 - The first integer is the head of stack `a`.
 - With no strategy flag, `--adaptive` is used.
 - The operations are printed on `stdout`, one per line. `--bench` metrics and `Error` messages are printed on `stderr`.
@@ -88,20 +87,23 @@ This compiles all sources (see Source files overview) with `cc -Wall -Wextra -We
 
 ### Source files overview
 
-| File(s)                                                         | Role                                               |
-| --------------------------------------------------------------- | -------------------------------------------------- |
-| `main.c`, `algorithms.c`                                        | Entry point, arguments parsing, strategy selection |
-| `ft_simple.c`, `ft_medium.c`, `complex_sort.c`, `ft_adaptive.c` | The four sorting strategies                        |
-| `ft_disorder.c`                                                 | Disorder metric                                    |
-| `ft_swap.c`, `ft_push.c`, `ft_rotate.c`, `ft_rrotate.c`         | Stack operations                                   |
-| `list_funcs.c`, `ft_check_duplicates.c`, `ft_onerror_funcs.c`   | Stack helpers, input validation, error handling    |
-| `ft_bench.c`                                                    | `--bench` mode                                     |
-| `ft_printf_libft/`                                              | Own `ft_printf` and `libft`                        |
+| File(s)                                                                     | Role                                               |
+| --------------------------------------------------------------------------- | -------------------------------------------------- |
+| `main.c`, `algorithms.c`                                                    | Entry point, arguments parsing, strategy selection |
+| `ft_simple.c`, `ft_medium.c`, `complex_sort.c`, `ft_adaptive.c`             | The four sorting strategies                        |
+| `ft_disorder.c`                                                             | Disorder metric                                    |
+| `ft_swap.c`, `ft_push.c`, `ft_rotate.c`, `ft_rrotate.c`                     | Stack operations                                   |
+| `list_funcs.c`, `ft_check_duplicates.c`, `ft_onerror_funcs.c`, `ft_isnum.c` | Stack helpers, input validation, error handling    |
+| `ft_bench.c`                                                                | `--bench` mode                                     |
+| `ft_printf_libft/`                                                          | Own `ft_printf` and `libft`                        |
+
 ## Contribution
 
  - *albarnet:* Simple sorting algorithm, Complex sorting algorithm, Bench mode, parsing and launching parts of the program
- - *dakuznet:* Medium sorting algorithm, adaptive sorting algorithm, the set of Rules, README.
+ - *dakuznet:* Medium sorting algorithm, adaptive sorting algorithm, the set of Rules, README. 
+ 
  All other parts of the program, such as Makefile, header file, the general design of the program, disorder function, list functions, Norminette styling, debugging and testing, are the product of common contribution.
+
 ## Resources
 
 - `man` pages for the libft and ft_printf functions being reimplemented
@@ -117,4 +119,4 @@ This compiles all sources (see Source files overview) with `cc -Wall -Wextra -We
 
 ### Use of AI
 
-AI tools were used to visualize and learn about sorting algorithms before writing them in code.
+AI tools were used to visualize and learn about sorting algorithms before writing them in code. It was also used to edit this README, for grammar and spelling checks.
