@@ -6,12 +6,13 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/05 14:43:18 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/12/04 14:42:12 by albarnet      ########   odam.nl         */
+/*   Updated: 2026/12/04 15:14:15 by dakuznet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
+# include <limits.h>
 # include <stdio.h>
 # include "ft_printf_libft/Libft/libft.h"
 # include "ft_printf_libft/ft_printf.h"
