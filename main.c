@@ -6,7 +6,7 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/05 14:43:08 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/12/04 15:23:41 by dakuznet      ########   odam.nl         */
+/*   Updated: 2026/12/04 16:06:22 by albarnet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,12 +65,12 @@ int	ft_fill_list(t_group *stcks, int i, int argc, char **argv)
 		if (ft_isnum(splitted) == 0)
 		{
 			ft_free_split(splitted);
-			return(ft_oninputerror(stcks));
+			return (ft_oninputerror(stcks));
 		}
 		if (new_node(splitted, stcks) == 0)
 		{
 			ft_free_split(splitted);
-			return(ft_oninputerror(stcks));
+			return (ft_oninputerror(stcks));
 		}
 		ft_free_split(splitted);
 	}
