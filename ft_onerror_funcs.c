@@ -6,7 +6,7 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/17 14:41:52 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/11/24 14:57:45 by albarnet      ########   odam.nl         */
+/*   Updated: 2026/12/04 14:41:50 by albarnet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,4 +49,10 @@ void	ft_free_split(char **splitted)
 	while (splitted[i])
 		free(splitted[i++]);
 	free(splitted);
+}
+
+int		ft_oninputerror(t_group *stcks)
+{
+	write(2, "Error\n", 6);
+	return (ft_free(&stcks));
 }

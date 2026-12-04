@@ -6,7 +6,7 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/05 14:43:08 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/11/30 16:58:55 by albarnet      ########   odam.nl         */
+/*   Updated: 2026/12/04 15:01:44 by albarnet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,24 +57,21 @@ int	ft_fill_list(t_group *stcks, int i, int argc, char **argv)
 	argc = trim_input(stcks, i, argc, argv);
 	while (i < argc)
 	{
-		if (strncmp(argv[i], """", 1) == 0 && i < argc)
-		{
-			write(2, "Error\n", 6);
-			return (ft_free(&stcks));
-		}
-		if (strncmp(argv[i], "", 1) == 0 && i < argc)
+		while (argv[i][0] == '\0' && i < argc)
 			i++;
 		splitted = ft_split(argv[i++], ' ');
 		if (!splitted)
 			return (ft_free(&stcks));
 		if (ft_isnum(splitted) == 0)
 		{
-			write(2, "Error\n", 6);
+			ft_free_split(splitted);
+			return(ft_oninputerror(stcks));
+		}
+		if (new_node(splitted, stcks) == 0)
+		{
 			ft_free_split(splitted);
 			return (ft_free(&stcks));
 		}
-		if (new_node(splitted, stcks) == 0)
-			return (0);
 		ft_free_split(splitted);
 	}
 	return (1);

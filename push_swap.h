@@ -6,7 +6,7 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/05 14:43:18 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/11/30 16:20:12 by albarnet      ########   odam.nl         */
+/*   Updated: 2026/12/04 14:42:12 by albarnet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,7 @@ void	ft_adaptive(t_group *stcks, int disorder, int bench);
 void	ft_simple(t_group *stcks, int bench);
 void	ft_bench(t_group *stcks, int bench, int disorder);
 void	ft_free_split(char **splitted);
+int		ft_oninputerror(t_group *stcks);
 
 void	swap(t_stack **stack);
 void	sa(t_group *group, int bench);
