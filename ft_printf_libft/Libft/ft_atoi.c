@@ -6,16 +6,17 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/01 15:10:16 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/10/08 12:37:24 by albarnet      ########   odam.nl         */
+/*   Updated: 2026/12/04 13:32:17 by dakuznet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#include <stdio.h>
 
-int	ft_atoi(const char *nptr)
+long	ft_atoi(const char *nptr)
 {
-	int	posneg;
-	int	m;
+	long	posneg;
+	long	m;
 
 	m = 0;
 	posneg = 1;
@@ -39,9 +40,12 @@ int	ft_atoi(const char *nptr)
 	return (0);
 }
 
-// int main(void)
+// int	main(void)
 // {
-//     char str[] = "";
-//     printf("%d\n", ft_atoi(str));
-//     printf("%d", atoi(str));
+// 	char *str = "\t\n\v\f\r 2147483648";
+
+// 	printf("My function: %li\n", ft_atoi(str));
+// 	printf("Original function: %i\n", atoi(str));
+	
+// 	return (0);
 // }
