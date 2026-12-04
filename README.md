@@ -22,9 +22,13 @@ _This project has been created as part of the 42 curriculum by albarnet, dakuzne
 **Disorder metric.** Computed once, before any move:  
 `disorder = mistakes / total_pairs`, 
 where a mistake is a pair `i < j` with `a[i] > a[j]` (0 = sorted, 1 = reverse sorted).
+
 **1. Simple – O(n²)** — for the simple algorithm we used selection sort mainly because it was the simplest to implement. This algorithm searches through the entire stack for the lowest value, saves the location as an integer, rotates through stack A based on that location integer and at the end pushes it to the B stack. It does this over and over untill stack A is sorted.
+
 **2. Medium – O(n√n)** — The algorithm first assigns every value a rank from 0 to `n − 1` (where n is the array length), which guarantees that the bucket width is never zero. It then computes the number of buckets as k = ⌈√n⌉ and the bucket width as width = `⌈n / k⌉ = (n + k − 1) / k`. Each element is placed into the bucket with `index = rank / width`, which always lies in `[0, k − 1]`. Because every bucket holds about √n elements, each bucket is sorted with selection sort in O(√n²) = O(n) timek. Distributing the elements takes O(n), sorting all k ≈ √n buckets takes √n · O(n) = O(n√n), and concatenating the buckets in index order takes O(n), so the total complexity is O(n√n). Empty buckets are skipped, and the result is the sorted array.
+
 **3. Complex – O(n log n)** — for the complex algorithm we used radix sort adaptation LSD because we had to make a choice and we had a few key inspirations that made this the simplest to implement. This function assigns every number in stack A a number we call "rank", the stackis sorted based on that number. How the actual sorting works is that the function looks as the last bit of the number, then if it is 1 it rotates stack A to the next element and if it is 0 it will push the number to stack B. After it has gone through stack A doing this it will push everything back from stack B to stack A.
+
 **4. Adaptive** — selects a method from the measured disorder:
 
 | Disorder      | Method           | Target     |
