@@ -6,7 +6,7 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/10 15:56:50 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/12/04 15:22:49 by dakuznet      ########   odam.nl         */
+/*   Updated: 2026/12/04 15:43:07 by dakuznet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,10 @@ int	new_node(char **splitted, t_group *stcks)
 			return (ft_free(&stcks));
 		nbr = ft_atoi(splitted[j++]);
 		if (nbr < INT_MIN || nbr > INT_MAX)
+		{
+			free(tmp);
 			return (0);
+		}
 		tmp->number = (int )nbr;
 		tmp->next = NULL;
 		ft_stckadd_back((&stcks->a), tmp);
