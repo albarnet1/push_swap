@@ -6,7 +6,7 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/01 15:10:16 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/12/04 13:32:17 by dakuznet      ########   odam.nl         */
+/*   Updated: 2026/12/07 10:47:41 by dakuznet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,6 @@ long	ft_atoi(const char *nptr)
 
 // 	printf("My function: %li\n", ft_atoi(str));
 // 	printf("Original function: %i\n", atoi(str));
-	
+
 // 	return (0);
 // }
