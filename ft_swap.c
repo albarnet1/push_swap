@@ -6,7 +6,7 @@
 /*   By: dakuznet <dakuznet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/23 13:00:51 by dakuznet      #+#    #+#                 */
-/*   Updated: 2026/11/23 13:02:27 by dakuznet      ########   odam.nl         */
+/*   Updated: 2026/12/07 10:35:29 by dakuznet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,25 +26,23 @@ void	swap(t_stack **stack)
 	*stack = second;
 }
 
-void	sa(t_group *group, int bench)
+void	sa(t_group *group)
 {
 	if (group != NULL)
 		swap(&group->a);
 	group->ops->sa++;
-	if (bench == 0)
-		ft_printf("sa\n");
+	ft_printf("sa\n");
 }
 
-void	sb(t_group *group, int bench)
+void	sb(t_group *group)
 {
 	if (group != NULL)
 		swap(&group->b);
 	group->ops->sb++;
-	if (bench == 0)
-		ft_printf("sb\n");
+	ft_printf("sb\n");
 }
 
-void	ss(t_group *group, int bench)
+void	ss(t_group *group)
 {
 	if (group != NULL)
 	{
@@ -52,6 +50,5 @@ void	ss(t_group *group, int bench)
 		swap(&group->b);
 	}
 	group->ops->ss++;
-	if (bench == 0)
-		ft_printf("ss\n");
+	ft_printf("ss\n");
 }

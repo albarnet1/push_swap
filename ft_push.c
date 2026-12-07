@@ -6,7 +6,7 @@
 /*   By: dakuznet <dakuznet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/23 13:03:02 by dakuznet      #+#    #+#                 */
-/*   Updated: 2026/11/23 13:04:14 by dakuznet      ########   odam.nl         */
+/*   Updated: 2026/12/07 10:34:11 by dakuznet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,20 +34,18 @@ void	push(t_stack **dest, t_stack **src)
 	ft_stckadd_front(dest, new);
 }
 
-void	pa(t_group *group, int bench)
+void	pa(t_group *group)
 {
 	if (group != NULL)
 		push(&group->a, &group->b);
 	group->ops->pa++;
-	if (bench == 0)
-		ft_printf("pa\n");
+	ft_printf("pa\n");
 }
 
-void	pb(t_group *group, int bench)
+void	pb(t_group *group)
 {
 	if (group != NULL)
 		push(&group->b, &group->a);
 	group->ops->pb++;
-	if (bench == 0)
-		ft_printf("pb\n");
+	ft_printf("pb\n");
 }

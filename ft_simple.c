@@ -6,28 +6,28 @@
 /*   By: dakuznet <dakuznet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/23 15:36:00 by dakuznet      #+#    #+#                 */
-/*   Updated: 2026/11/23 16:35:35 by albarnet      ########   odam.nl         */
+/*   Updated: 2026/12/07 10:38:33 by dakuznet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_simple_stack_operations(t_group *stcks, int bench, int j)
+void	ft_simple_stack_operations(t_group *stcks, int j)
 {
 	if (j > (ft_nodecount(stcks->a) / 2))
 	{
 		while (j++ < ft_nodecount(stcks->a))
-			rra(stcks, bench);
+			rra(stcks);
 	}
 	else
 	{
 		while (j-- > 0)
-			ra(stcks, bench);
+			ra(stcks);
 	}
-	pb(stcks, bench);
+	pb(stcks);
 }
 
-void	ft_simple(t_group *stcks, int bench)
+void	ft_simple(t_group *stcks)
 {
 	t_stack	*tmp;
 	int		pnbr;
@@ -50,8 +50,8 @@ void	ft_simple(t_group *stcks, int bench)
 			tmp = tmp->next;
 			i++;
 		}
-		ft_simple_stack_operations(stcks, bench, j);
+		ft_simple_stack_operations(stcks, j);
 	}
 	while (stcks->b != NULL)
-		pa(stcks, bench);
+		pa(stcks);
 }

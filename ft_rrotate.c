@@ -6,7 +6,7 @@
 /*   By: dakuznet <dakuznet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/23 13:06:34 by dakuznet      #+#    #+#                 */
-/*   Updated: 2026/11/23 13:07:41 by dakuznet      ########   odam.nl         */
+/*   Updated: 2026/12/07 10:35:03 by dakuznet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,25 +28,23 @@ void	rrotate(t_stack **stack)
 	ft_stckadd_front(stack, new);
 }
 
-void	rra(t_group *group, int bench)
+void	rra(t_group *group)
 {
 	if (group != NULL)
 		rrotate(&group->a);
 	group->ops->rra++;
-	if (bench == 0)
-		ft_printf("rra\n");
+	ft_printf("rra\n");
 }
 
-void	rrb(t_group *group, int bench)
+void	rrb(t_group *group)
 {
 	if (group != NULL)
 		rrotate(&group->b);
 	group->ops->rrb++;
-	if (bench == 0)
-		ft_printf("rrb\n");
+	ft_printf("rrb\n");
 }
 
-void	rrr(t_group *group, int bench)
+void	rrr(t_group *group)
 {
 	if (group != NULL)
 	{
@@ -54,6 +52,5 @@ void	rrr(t_group *group, int bench)
 		rrotate(&group->b);
 	}
 	group->ops->rrr++;
-	if (bench == 0)
-		ft_printf("rrr\n");
+	ft_printf("rrr\n");
 }

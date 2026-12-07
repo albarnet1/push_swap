@@ -6,7 +6,7 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/05 14:43:18 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/12/04 15:14:15 by dakuznet      ########   odam.nl         */
+/*   Updated: 2026/12/07 10:40:04 by dakuznet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,9 +49,9 @@ typedef struct s_group
 	int			a_size;
 }	t_group;
 
-void	ft_complex(t_group *stcks, int bench);
+void	ft_complex(t_group *stcks);
 void	algorithm(t_group *stcks, int disorder, int bench);
-void	ft_medium(t_group *stcks, int bench);
+void	ft_medium(t_group *stcks);
 int		ft_check_duplicates(t_group *stcks);
 int		*ft_convertarr(t_stack *stack, int size);
 int		new_node(char **splitted, t_group *stcks);
@@ -64,27 +64,27 @@ t_stack	*pop(t_stack **stack);
 int		ft_compute_disorder(t_stack *stck_a);
 void	ft_disordertoascii(int disorder);
 int		ft_nodecount(t_stack *stack);
-void	ft_adaptive(t_group *stcks, int disorder, int bench);
-void	ft_simple(t_group *stcks, int bench);
+void	ft_adaptive(t_group *stcks, int disorder);
+void	ft_simple(t_group *stcks);
 void	ft_bench(t_group *stcks, int bench, int disorder);
 void	ft_free_split(char **splitted);
 int		ft_oninputerror(t_group *stcks);
 
 void	swap(t_stack **stack);
-void	sa(t_group *group, int bench);
-void	sb(t_group *group, int bench);
-void	ss(t_group *group, int bench);
+void	sa(t_group *group);
+void	sb(t_group *group);
+void	ss(t_group *group);
 void	push(t_stack **dest, t_stack **src);
-void	pa(t_group *group, int bench);
-void	pb(t_group *group, int bench);
+void	pa(t_group *group);
+void	pb(t_group *group);
 void	rotate(t_stack **stack);
-void	ra(t_group *group, int bench);
-void	rb(t_group *group, int bench);
-void	rr(t_group *group, int bench);
+void	ra(t_group *group);
+void	rb(t_group *group);
+void	rr(t_group *group);
 void	rrotate(t_stack **stack);
-void	rra(t_group *group, int bench);
-void	rrb(t_group *group, int bench);
-void	rrr(t_group *group, int bench);
+void	rra(t_group *group);
+void	rrb(t_group *group);
+void	rrr(t_group *group);
 int		ft_free(t_group **stcks);
 
 #endif

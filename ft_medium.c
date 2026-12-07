@@ -6,7 +6,7 @@
 /*   By: dakuznet <dakuznet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/12 17:56:00 by dakuznet      #+#    #+#                 */
-/*   Updated: 2026/11/23 12:32:32 by dakuznet      ########   odam.nl         */
+/*   Updated: 2026/12/07 10:37:56 by dakuznet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,18 +63,18 @@ void	ft_ranking(t_stack *a, int len)
 	free (arr);
 }
 
-void	return_to_stack(t_group *stcks, int bench)
+void	return_to_stack(t_group *stcks)
 {
 	while (stcks->b != NULL)
 	{
 		if (stcks->b->rank == ft_max(stcks->b))
-			pa(stcks, bench);
+			pa(stcks);
 		else
-			rb(stcks, bench);
+			rb(stcks);
 	}
 }
 
-void	ft_medium(t_group *stcks, int bench)
+void	ft_medium(t_group *stcks)
 {
 	int	len;
 	int	bucket_nmb;
@@ -91,11 +91,11 @@ void	ft_medium(t_group *stcks, int bench)
 		while (remaining-- > 0 && stcks->a != NULL)
 		{
 			if ((stcks->a->rank * bucket_nmb / len) == i)
-				pb(stcks, bench);
+				pb(stcks);
 			else
-				ra(stcks, bench);
+				ra(stcks);
 		}
-		return_to_stack(stcks, bench);
+		return_to_stack(stcks);
 		i--;
 	}
 }

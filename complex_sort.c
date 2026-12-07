@@ -6,7 +6,7 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/12 12:56:43 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/11/25 14:16:22 by albarnet      ########   odam.nl         */
+/*   Updated: 2026/12/07 10:39:03 by dakuznet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ int	ft_count_bit(int size)
 	return (cnt);
 }
 
-void	ft_complex(t_group *stcks, int bench)
+void	ft_complex(t_group *stcks)
 {
 	int	i;
 	int	j;
@@ -103,12 +103,12 @@ void	ft_complex(t_group *stcks, int bench)
 		while (j++ < stcks->a_size)
 		{
 			if ((stcks->a->rank >> i) & 1)
-				ra(stcks, bench);
+				ra(stcks);
 			else
-				pb(stcks, bench);
+				pb(stcks);
 		}
 		while (stcks->b != NULL)
-			pa(stcks, bench);
+			pa(stcks);
 		i++;
 	}
 }
