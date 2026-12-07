@@ -6,7 +6,7 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/10 12:11:08 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/11/25 14:13:30 by albarnet      ########   odam.nl         */
+/*   Updated: 2026/12/07 10:44:01 by dakuznet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	ft_init_operations(t_counter *ops)
 	ops->rrr = 0;
 }
 
-void	algorithm(t_group *stcks, int disorder, int bench)
+void	algorithm(t_group *stcks, int disorder)
 {
 	stcks->a_size = ft_nodecount(stcks->a);
 	ft_init_operations(stcks->ops);
@@ -35,12 +35,12 @@ void	algorithm(t_group *stcks, int disorder, int bench)
 	{
 		ft_init_operations(stcks->ops);
 		if (stcks->mode == 1)
-			ft_simple(stcks, bench);
+			ft_simple(stcks);
 		if (stcks->mode == 2)
-			ft_medium(stcks, bench);
+			ft_medium(stcks);
 		if (stcks->mode == 3)
-			ft_complex(stcks, bench);
+			ft_complex(stcks);
 		else
-			ft_adaptive(stcks, disorder, bench);
+			ft_adaptive(stcks, disorder);
 	}
 }
