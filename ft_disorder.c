@@ -6,7 +6,7 @@
 /*   By: dakuznet <dakuznet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/13 10:42:24 by dakuznet      #+#    #+#                 */
-/*   Updated: 2026/11/24 17:35:31 by albarnet      ########   odam.nl         */
+/*   Updated: 2026/12/07 13:04:00 by albarnet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,36 +98,3 @@ int	ft_compute_disorder(t_stack *stck_a)
 	return ((mistakes * 10000) / total_pairs);
 }
 
-// int main(void)
-// {
-// 	int arr[] = {1, 3, 2, -9999};
-// 	t_stack *a;
-// 	t_stack *next;
-// 	int i = 0;
-
-// 	t_stack *tmp = NULL;
-// 	a = tmp;
-// 	while (arr[i] != -9999)
-// 	{
-// 		tmp = malloc(sizeof(t_stack));
-// 		tmp->next = malloc(sizeof(t_stack));
-// 		if (!tmp)
-// 			return (1);
-// 		tmp->number = arr[i];
-// 		tmp->next = NULL;
-// 		ft_stckadd_back((&a), tmp);
-// 		i++;
-// 	}
-
-// 	printf("Disorder: %d\n", ft_compute_disorder(a));
-
-// 	while (a != NULL)
-// 	{
-//     	next = a->next;
-// 		printf("%i ", a->number);
-//     	free(a);
-//     	a = next;
-// 	}
-
-// 	return (0);
-// }

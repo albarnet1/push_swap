@@ -6,7 +6,7 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/05 14:43:08 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/12/04 16:06:22 by albarnet      ########   odam.nl         */
+/*   Updated: 2026/12/07 13:02:23 by albarnet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,18 +33,10 @@ static t_group	*ft_init_t_group(void)
 	return (stcks);
 }
 
-int	trim_input(t_group *stcks, int i, int argc, char **argv)
+int	trim_input(int argc, char **argv)
 {
-	int	j;
-
-	j = 0;
 	while (argv[argc - 1][0] == '\0')
 		argc--;
-	while (strncmp(argv[j++], "", 1) == 0 && i != argc)
-	{
-		if (j == argc)
-			return (ft_free(&stcks));
-	}
 	return (argc);
 }
 
@@ -54,7 +46,7 @@ int	ft_fill_list(t_group *stcks, int i, int argc, char **argv)
 
 	if (!argv[i])
 		return (0);
-	argc = trim_input(stcks, i, argc, argv);
+	argc = trim_input(argc, argv);
 	while (i < argc)
 	{
 		while (argv[i][0] == '\0' && i < argc)
@@ -124,7 +116,7 @@ int	main(int argc, char **argv)
 	if (ft_check_duplicates(stcks) == 0)
 		return (0);
 	disorder = ft_compute_disorder(stcks->a);
-	algorithm(stcks, disorder, stcks->bench);
+	algorithm(stcks, disorder);
 	ft_bench(stcks, stcks->bench, disorder);
 	ft_free(&stcks);
 }

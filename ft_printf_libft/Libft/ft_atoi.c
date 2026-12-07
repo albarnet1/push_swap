@@ -6,12 +6,11 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/01 15:10:16 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/12/07 10:47:41 by dakuznet      ########   odam.nl         */
+/*   Updated: 2026/12/07 13:04:44 by albarnet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <stdio.h>
 
 long	ft_atoi(const char *nptr)
 {
