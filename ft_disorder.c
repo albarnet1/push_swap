@@ -6,7 +6,7 @@
 /*   By: dakuznet <dakuznet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/13 10:42:24 by dakuznet      #+#    #+#                 */
-/*   Updated: 2026/12/07 13:04:00 by albarnet      ########   odam.nl         */
+/*   Updated: 2026/12/07 13:12:32 by albarnet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,4 +97,3 @@ int	ft_compute_disorder(t_stack *stck_a)
 		return (0);
 	return ((mistakes * 10000) / total_pairs);
 }
-
