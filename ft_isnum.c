@@ -6,15 +6,15 @@
 /*   By: albarnet <albarnet@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/30 14:13:34 by albarnet      #+#    #+#                 */
-/*   Updated: 2026/12/04 13:26:44 by albarnet      ########   odam.nl         */
+/*   Updated: 2026/12/04 16:07:19 by albarnet      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int ft_isnum_h(char **splitted, int i, int j)
+static int	ft_isnum_h(char **splitted, int i, int j)
 {
-	int k;
+	int	k;
 
 	k = 0;
 	while (splitted[i][k])
